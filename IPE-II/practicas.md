@@ -465,3 +465,11 @@ El design thinking permite crear productos tecnologicos funcionales, innovadores
 aplicarlo en el cambio social
 
 modelo de negocio para un cambio social
+
+alinear la idea de negocio con ODS y metas.. 12 / 13
+
+9/2
+11/12
+8/12
+financiacion socialmente responsable.
+Microcredito: pequeñas empresas
