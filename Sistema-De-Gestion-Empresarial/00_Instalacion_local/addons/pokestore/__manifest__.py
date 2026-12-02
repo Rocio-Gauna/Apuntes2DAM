@@ -19,6 +19,8 @@
         "views/pokestore_tag_views.xml",
         # Vistas de figuras
         "views/pokestore_figure_views.xml",
+        "views/sale_order_views.xml",
+        "views/crm_lead_views.xml",
         # Menús al final: necesitan las tres acciones ya creadas
         "views/pokestore_menus.xml",
     ],
