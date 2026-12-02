@@ -447,3 +447,21 @@ Interes
   Remarketing: buscar.
 
   Glosario expres marketing digital
+
+Proyecto social y sostenible.
+ejemplos de emprendimiento social
+ecoalf
+auara
+toogoodtogo
+Liderazgo etico y sostenible
+Honestidad y transparencia
+responsabilidad
+equidad y justicia sostenibilidad, responsabilidad
+
+Pensamiento de diseño aplicado a necesidades sociales.
+El design thinking permite crear productos tecnologicos funcionales, innovadores y responsables con el medio ambiente.
+1 descubrir, 2definir, 3diseñar, 4 desarrollar
+
+aplicarlo en el cambio social
+
+modelo de negocio para un cambio social
