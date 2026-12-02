@@ -7,7 +7,7 @@
     "category": "Sales",
     
     "license": "LGPL-3",
-    "depends": ["base"],
+    "depends": ["base", "sale", "crm"],
     ##Lista de archivos que Odoo tiene que leer, en este orden 
     "data": [
         "security/pokestore_security.xml",
@@ -21,6 +21,9 @@
         "views/pokestore_figure_views.xml",
         # Menús al final: necesitan las tres acciones ya creadas
         "views/pokestore_menus.xml",
+    ],
+    "demo": [
+        "demo/pokestore_demo.xml",
     ],
     #True aparece como aplicacion con su propio icono en el menu principal
     "application": True,
