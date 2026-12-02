@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="collection_kanto_classics" model="pokestore.collection">
+        <field name="name">Kanto Classics</field>
+        <field name="generation">1</field>
+        <field name="release_date">2026-01-15</field>
+    </record>
+
+    <record id="collection_johto_legends" model="pokestore.collection">
+        <field name="name">Johto Legends</field>
+        <field name="generation">2</field>
+        <field name="release_date">2026-03-20</field>
+    </record>
+
+    <record id="collection_hoenn_adventures" model="pokestore.collection">
+        <field name="name">Hoenn Adventures</field>
+        <field name="generation">3</field>
+        <field name="release_date">2026-05-10</field>
+    </record>
+</odoo>

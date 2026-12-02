@@ -5,5 +5,6 @@
     <record id="group_pokestore_manager" model="res.groups">
         <!-- Nombre que verás en Ajustes > Usuarios, al marcar grupos -->
         <field name="name">Responsable PokeStore</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
 </odoo>

@@ -1,23 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- noupdate="1": Odoo los crea al instalar y, al actualizar, NO pisa lo que el usuario haya cambiado -->
-    <data noupdate="1">
-        <!-- Crea un registro del modelo pokestore.collection (una colección) -->
-        <!-- El id es el XML ID: nombre fijo para poder referirnos a este registro desde otros archivos -->
-        <record id="collection_kanto" model="pokestore.collection">
-            <!-- Cada <field> rellena un campo del modelo -->
-            <field name="name">Kanto Clásica</field>
-            <field name="generation">1</field>
-        </record>
-        <!-- Segunda colección -->
-        <record id="collection_johto" model="pokestore.collection">
-            <field name="name">Johto Dorada</field>
-            <field name="generation">2</field>
-        </record>
-        <!-- Tercera colección -->
-        <record id="collection_hoenn" model="pokestore.collection">
-            <field name="name">Hoenn Marina</field>
-            <field name="generation">3</field>
-        </record>
-    </data>
+    <record id="collection_kanto_classics" model="pokestore.collection">
+        <field name="name">Kanto Classics</field>
+        <field name="generation">1</field>
+        <field name="release_date">2026-01-15</field>
+    </record>
+
+    <record id="collection_johto_legends" model="pokestore.collection">
+        <field name="name">Johto Legends</field>
+        <field name="generation">2</field>
+        <field name="release_date">2026-03-20</field>
+    </record>
+
+    <record id="collection_hoenn_adventures" model="pokestore.collection">
+        <field name="name">Hoenn Adventures</field>
+        <field name="generation">3</field>
+        <field name="release_date">2026-05-10</field>
+    </record>
 </odoo>
