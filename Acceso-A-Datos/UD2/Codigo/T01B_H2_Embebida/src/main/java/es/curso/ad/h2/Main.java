@@ -1,14 +1,12 @@
-package es.curso.ad.h2;
 
+package es.curso.ad.h2;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.sql.Statement;
-
 public class Main {
     public static void main(String[] args) {
         Path carpeta = Path.of("datos");
