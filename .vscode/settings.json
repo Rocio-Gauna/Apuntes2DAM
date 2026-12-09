@@ -1,0 +1,16 @@
+{
+    "java.project.sourcePaths": [
+        "Acceso-A-Datos/UD1/resumen/Repaso/PT1-AD-Arcade-Rocio-Gauna/02_Maquinas",
+        "Acceso-A-Datos/UD1/resumen/Repaso/PT1-AD-Arcade-Rocio-Gauna/01_Videojuegos",
+        "Acceso-A-Datos/UD1/Relacion3/03_ExportarXml",
+        "Acceso-A-Datos/UD1/Relacion3/01_GuardarBinario",
+        "Acceso-A-Datos/UD1/Relacion-4/Ejercicio_2_Equipos",
+        "Acceso-A-Datos/UD1/Relacion-4/Ejercicio_1_Inscripciones",
+        "Acceso-A-Datos/UD1/Relacion-3/01_GuardarBinario",
+        "Acceso-A-Datos/UD1/Relacion-2",
+        "Acceso-A-Datos/UD1/Relacion-1",
+        "Acceso-A-Datos/UD1/Ejemplos-De-UD1",
+        "Acceso-A-Datos/UD2/REPASO/01_Jugueteria/A_Componentes/base/consumidor/src/main/java/es/curso/ad/consumidor"
+    ],
+    "java.debug.settings.onBuildFailureProceed": true
+}
