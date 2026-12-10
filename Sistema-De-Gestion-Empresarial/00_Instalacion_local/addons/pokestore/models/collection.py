@@ -23,4 +23,8 @@ class PokeStoreCollection(models.Model):
     # 1.º argumento: modelo donde buscar las figuras
     # 2.º argumento: el Many2one de la figura que apunta a esta colección
     # No crea columna en la base de datos: solo busca figuras con este collection_id
-    figure_ids = fields.One2many("pokestore.figure", "collection_id", string="Figuras")
+    figure_ids = fields.One2many(
+        "pokestore.figure",
+        "collection_id",
+        string="Figuras"
+        )
