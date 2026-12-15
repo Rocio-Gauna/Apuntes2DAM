@@ -466,4 +466,20 @@ Hazlos tú y compáralos con lo que ves en pantalla:
 4. En el formulario de **producto**, añade un campo `kebab_calories` (Integer) en la pestaña Kebab Shop, visible solo si el tipo es Plato.
 5. Con el **modo desarrollador**, localiza el XML ID de la vista de lista de **Presupuestos** (`sale.order`, tipo lista) y apúntalo.
 
+plantilla para el xpath
 Cuando termines, pásame lo que escribiste y lo reviso contigo.
+<record id="nombre_vista_personalizada" model="ir.ui.view">
+    <field name="name">nombre.vista.personalizada</field>
+    <field name="model">modelo.odoo</field>
+    <field name="inherit_id" ref="modulo.vista_original"/>
+    <field name="arch" type="xml">
+
+        <xpath expr="//elemento[@name='campo']" position="after">
+
+            <!-- Aquí colocamos los campos que queremos añadir -->
+            <field name="nombre_del_campo"/>
+
+        </xpath>
+
+    </field>
+</record>
