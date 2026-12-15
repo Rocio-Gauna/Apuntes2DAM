@@ -20,6 +20,7 @@
     ],
     "demo": [
         # Añade aquí los datos de demostración cuando estén implementados.
+        'demo/kebab_demo.xml'
     ],
     "application": True,
     "installable": True,
