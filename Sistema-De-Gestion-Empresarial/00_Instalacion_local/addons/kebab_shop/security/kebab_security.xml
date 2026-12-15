@@ -1,4 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
     <!-- Grupos y reglas de registro. -->
+<!--
+    SEGURIDAD: grupos y reglas de registro. El CSV ir.model.access.csv concede
+    permisos por modelo, con columnas read/write/create/unlink (1 permite, 0 no
+    concede). Empleado tiene 1,1,1,0 en encargos y 1,1,1,1 en líneas. Responsable
+    tiene los cuatro permisos en ambos. El empleado necesita borrar líneas propias
+    sin poder borrar el encargo. El CSV no admite comentarios como Python: por eso
+    explicamos su funcionamiento aquí, sin introducir filas inválidas.
+    Las ACL son acumulativas. Las reglas de registro se comprueban después.
+-->
+<odoo>
+    <!--
+        implied_ids hereda grupos. El comando (4, ref(...)) enlaza un registro
+        existente a una relación Many2many sin sustituir los vínculos anteriores.
+        AMPLIACIÓN: además de Usuario interno, heredamos el grupo estándar de
+        Ventas de documentos propios. Permite generar presupuestos sin sudo().
+    -->
+    <record id="group_kebab_employee" model="res.groups">
+        <field name="name">Empleado Kebab</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <!--
+        El responsable hereda Empleado Kebab y obtiene los grupos estándar
+        de Ventas (todos los documentos) y gestión de Productos. No se
+        reescriben las ACL estándar. users añade al administrador base.user_admin
+        explícitamente: ser administrador no implica pertenecer a un grupo nuevo.
+    -->
+    <record id="group_kebab_manager" model="res.groups">
+        <field name="name">Responsable Kebab</field>
+        <field name="implied_ids" eval="[(4, ref('group_kebab_employee')), (4, ref('sales_team.group_sale_salesman_all_leads')), (4, ref('product.group_product_manager'))]"/>
+        <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+    <!--
+        Regla de registro asociada al grupo, no global. domain_force compara
+        create_uid con user.id (el usuario conectado). La regla permite solo
+        encargos propios para cada operación marcada con perm_*. Estos booleanos
+        indican cuándo se aplica la regla; no conceden permisos por sí solos.
+        Aunque perm_unlink=True, el ACL impide borrar encargos al empleado.
+    -->
+    <record id="rule_order_employee" model="ir.rule">
+        <field name="name">Empleado: encargos propios</field>
+        <field name="model_id" ref="model_kebab_order"/>
+        <field name="groups" eval="[(4, ref('group_kebab_employee'))]"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <!--
+        La línea podría consultarse directamente, sin abrir el encargo.
+        Por eso necesita otra regla. order_id.create_uid sigue el Many2one hasta
+        el creador del encargo. El empleado no puede ver ni tocar líneas ajenas.
+    -->
+    <record id="rule_line_employee" model="ir.rule">
+        <field name="name">Empleado: líneas de encargos propios</field>
+        <field name="model_id" ref="model_kebab_order_line"/>
+        <field name="groups" eval="[(4, ref('group_kebab_employee'))]"/>
+        <field name="domain_force">[('order_id.create_uid', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <!--
+        [(1, '=', 1)] es una condición siempre verdadera. Las reglas de grupo
+        se combinan con OR cuando son aplicables a una misma operación: el
+        responsable hereda la regla de propios, pero esta regla le abre todos.
+        Si la regla de propios fuese global, seguiría restringiendo al responsable.
+        Los permisos de operación de ir.rule son True por defecto.
+    -->
+    <record id="rule_order_manager" model="ir.rule">
+        <field name="name">Responsable: todos los encargos</field>
+        <field name="model_id" ref="model_kebab_order"/>
+        <field name="groups" eval="[(4, ref('group_kebab_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <!--
+        Mismo principio para las líneas. Probar con dos empleados y un
+        responsable en sesión normal, no en modo superusuario.
+    -->
+    <record id="rule_line_manager" model="ir.rule">
+        <field name="name">Responsable: todas las líneas</field>
+        <field name="model_id" ref="model_kebab_order_line"/>
+        <field name="groups" eval="[(4, ref('group_kebab_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
 </odoo>
