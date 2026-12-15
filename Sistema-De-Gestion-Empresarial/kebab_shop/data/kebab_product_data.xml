@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    DATOS MAESTROS: se cargan incluso sin datos demo.
+    noupdate=1 evita reescribir precios y nombres editados por el usuario en
+    actualizaciones normales. Los registros nuevos se crean al instalar.
+    Los XML ID permiten enlazar registros sin conocer su ID numérico.
+    Primero productos simples; después los menús que los referencian.
+-->
+<odoo noupdate="1">
+    <!--
+        Cada record crea un product.template estándar. No hay un modelo de platos
+        propio; sale_ok indica que se puede vender y active que no está archivado.
+        eval=True usa un booleano de Python, no la cadena "True".
+    -->
+    <record id="product_kebab" model="product.template">
+        <field name="name">Kebab clásico</field>
+        <field name="kebab_kind">main</field>
+        <field name="list_price">5.5</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="product_durum" model="product.template">
+        <field name="name">Dürüm de pollo</field>
+        <field name="kebab_kind">main</field>
+        <field name="list_price">6.5</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="product_fries" model="product.template">
+        <field name="name">Patatas</field>
+        <field name="kebab_kind">side</field>
+        <field name="list_price">2.0</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="product_drink" model="product.template">
+        <field name="name">Refresco</field>
+        <field name="kebab_kind">drink</field>
+        <field name="list_price">1.5</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="active" eval="True"/>
+    </record>
+    <!--
+        El menú es otro producto. ref apunta a XML ID de los tres componentes
+        creados antes y asigna sus IDs a los Many2one. No se escribe kebab_savings:
+        Odoo lo calcula: 5.50 + 2.00 + 1.50 - 8.00 = 1.00.
+    -->
+    <record id="product_menu_kebab" model="product.template">
+        <field name="name">Menú Kebab</field>
+        <field name="kebab_kind">menu</field>
+        <field name="list_price">8.0</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="active" eval="True"/>
+        <field name="kebab_main_id" ref="product_kebab"/>
+        <field name="kebab_side_id" ref="product_fries"/>
+        <field name="kebab_drink_id" ref="product_drink"/>
+    </record>
+    <!--
+        La composición reutiliza Patatas y Refresco; el plato cambia a Dürüm.
+    -->
+    <record id="product_menu_durum" model="product.template">
+        <field name="name">Menú Dürüm</field>
+        <field name="kebab_kind">menu</field>
+        <field name="list_price">9.0</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="active" eval="True"/>
+        <field name="kebab_main_id" ref="product_durum"/>
+        <field name="kebab_side_id" ref="product_fries"/>
+        <field name="kebab_drink_id" ref="product_drink"/>
+    </record>
+</odoo>
