@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    MENÚS: las acciones ya existen porque sus archivos se cargan antes.
+    parent indica el menú padre; action abre el registro de ir.actions.act_window.
+    sequence ordena hermanos; groups limita la visibilidad, no el acceso a datos.
+-->
+<odoo>
+    <!--
+        Menú raíz visible para los dos perfiles; el responsable hereda empleado.
+    -->
+    <menuitem id="menu_kebab_root" name="Kebab Shop" sequence="30"
+              groups="kebab_shop.group_kebab_employee,kebab_shop.group_kebab_manager"/>
+    <!--
+        Carta contiene dos submenús que abren el mismo modelo con acciones distintas.
+    -->
+    <menuitem id="menu_kebab_catalog" name="Carta" parent="menu_kebab_root" sequence="10"/>
+    <menuitem id="menu_kebab_products" name="Productos" parent="menu_kebab_catalog"
+              action="action_kebab_products" sequence="10"/>
+    <menuitem id="menu_kebab_menus" name="Menús" parent="menu_kebab_catalog"
+              action="action_kebab_menus" sequence="20"/>
+    <!--
+        Encargos abre el modelo propio, con su flujo de cocina.
+    -->
+    <menuitem id="menu_kebab_orders" name="Encargos" parent="menu_kebab_root"
+              action="action_kebab_orders" sequence="20"/>
+</odoo>
