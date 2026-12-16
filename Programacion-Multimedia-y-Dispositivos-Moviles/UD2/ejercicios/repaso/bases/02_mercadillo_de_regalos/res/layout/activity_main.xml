@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/etComprador"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Comprador"
+        android:inputType="textCapWords" />
+
+    <EditText
+        android:id="@+id/etRegalo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Regalo"
+        android:inputType="textCapSentences" />
+
+    <EditText
+        android:id="@+id/etUnidades"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Unidades"
+        android:inputType="number" />
+
+    <EditText
+        android:id="@+id/etPrecio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Precio unitario"
+        android:inputType="numberDecimal" />
+
+    <Button
+        android:id="@+id/btnAgregar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Añadir pedido" />
+
+    <TextView
+        android:id="@+id/tvResumen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Resumen"
+        android:textSize="16sp"
+        android:padding="8dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvPedidos"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

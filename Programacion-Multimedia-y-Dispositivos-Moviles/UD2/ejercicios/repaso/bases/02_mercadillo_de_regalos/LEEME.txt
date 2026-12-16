@@ -1,0 +1,13 @@
+PMDM - UD2 - Relacion de repaso - 02_mercadillo_de_regalos
+
+BASE INCOMPLETA, NO ES UNA SOLUCION NI UN PROYECTO GRADLE.
+
+1. Crea una aplicacion con Empty Views Activity (Kotlin/XML).
+2. Copia activity_main.xml a app/src/main/res/layout.
+3. Copia MainActivity.kt y sustituye su package por el de tu app.
+4. Implementa el ejercicio: RecyclerView + Adapter + ViewHolder.
+5. Crea los modelos y, si hace falta, el XML de fila y el Adapter.
+6. Si usas RecyclerView, declara androidx.recyclerview:recyclerview:1.4.0 en el modulo y utiliza compileSdk 35 o superior.
+7. Los datos se mantienen en memoria; no hace falta guardar nada en disco.
+
+Este material contiene la pantalla inicial, no codigo resuelto.
